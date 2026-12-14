@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SkillSwap – Peer Skill Exchange</title>
+<meta name="claude:search" content="SkillSwap is a peer skill exchange where students teach and learn using time credits. Browse a marketplace of skill offers, book sessions, track a credit wallet and ledger, and manage sessions as a mentor. Dark violet and teal 3D-styled interface; similar to a tutoring marketplace.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0822;--bg2:#17103a;--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.14);--tx:#f3f0ff;--mu:#b3a9d9;--c1:#8b6cff;--c2:#22d3ee;--c3:#ffb347;--ok:#34d399;--bad:#fb7185;--in:rgba(0,0,0,.28);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f1eeff;--bg2:#e2dcff;--card:rgba(255,255,255,.8);--bd:rgba(90,60,200,.2);--tx:#1b1240;--mu:#5b4f8f;--c1:#6a45f0;--c2:#0a8aa6;--c3:#c26a00;--ok:#0f9a6a;--bad:#d1304c;--in:rgba(255,255,255,.9);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,system-ui,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.45;animation:drift 18s ease-in-out infinite alternate}
+body::before{background:var(--c1);top:-25vmax;left:-15vmax}body::after{background:var(--c2);bottom:-30vmax;right:-20vmax;animation-delay:-9s;opacity:.3}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',sans-serif;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--bd)}
+.bar{max-width:1180px;margin:auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-size:1.5rem;font-weight:800;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;margin-right:auto}
+select,input,button{font:inherit;color:var(--tx)}
+select,input[type=text],input[type=number],input[type=search],input[type=datetime-local]{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;min-width:0}
+select option{color:#111}
+:focus-visible{outline:2px solid var(--c2);outline-offset:2px}
+.chip{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:99px;padding:7px 14px;font-weight:600;white-space:nowrap}
+nav{max-width:1180px;margin:auto;padding:0 16px 10px;display:flex;gap:6px;overflow-x:auto}
+nav button{background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 14px;cursor:pointer;color:var(--mu);font-weight:600;white-space:nowrap;transition:.25s}
+nav button.on{background:var(--card);border-color:var(--bd);color:var(--tx);box-shadow:0 6px 20px -8px var(--c1)}
+nav button:hover{color:var(--tx)}
+main{max-width:1180px;margin:auto;padding:18px 16px 60px}
+.view{animation:vin .45s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:perspective(900px) rotateX(6deg) translateY(18px)}}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;font-weight:800}
+.hero p{color:var(--mu);max-width:52ch;line-height:1.55}
+.roll{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px dashed var(--c3);border-radius:12px;padding:8px 12px;margin:6px 0 12px}
+.roll b{color:var(--c3);font-size:1.1rem}.roll input{width:150px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.facts span{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:5px 12px;font-size:.85rem}
+.scene{perspective:900px;height:260px;display:grid;place-items:center}
+.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;animation:spin 16s linear infinite}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;font:800 1.3rem 'Bricolage Grotesque';border:1px solid var(--bd);border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c1) 70%,transparent),color-mix(in srgb,var(--c2) 55%,transparent));color:#fff;backface-visibility:visible}
+.cube div:nth-child(1){transform:translateZ(75px)}.cube div:nth-child(2){transform:rotateY(90deg) translateZ(75px)}.cube div:nth-child(3){transform:rotateY(180deg) translateZ(75px)}.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}.cube div:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.tools{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:10px;margin:16px 0}
+.tools label{display:grid;gap:4px;font-size:.8rem;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;perspective:1100px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;transform-style:preserve-3d;transition:transform .18s,box-shadow .3s;backdrop-filter:blur(8px);position:relative;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.card:hover{box-shadow:0 22px 40px -18px var(--c1)}
+.card h3{font-size:1.15rem;transform:translateZ(22px)}.card .row{transform:translateZ(12px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--in);border:1px solid var(--bd)}
+.cost{font:800 1.5rem 'Bricolage Grotesque';color:var(--c3)}.mu{color:var(--mu);font-size:.9rem}
+.btn{border:0;border-radius:11px;padding:9px 15px;cursor:pointer;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;transition:.2s}
+.btn:hover:not(:disabled){transform:translateY(-2px) scale(1.03);box-shadow:0 10px 22px -8px var(--c1)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:var(--in);color:var(--mu)}
+.btn.g{background:var(--in);border:1px solid var(--bd);color:var(--tx)}.btn.r{background:linear-gradient(135deg,#e11d48,#fb7185)}.btn.o{background:linear-gradient(135deg,#f59e0b,#fb7185)}
+.full{color:var(--bad);font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:16px}
+.bal{font:800 3.4rem 'Bricolage Grotesque';background:linear-gradient(90deg,var(--c3),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);font-size:.9rem}th{color:var(--mu);font-weight:600}
+.st{padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}.st.Booked{background:#6366f133;color:var(--c2)}.st.Completed{background:#34d39933;color:var(--ok)}.st.Cancelled{background:#fb718533;color:var(--bad)}
+.empty{text-align:center;padding:40px 16px;color:var(--mu);border:1px dashed var(--bd);border-radius:18px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.form label{display:grid;gap:4px;font-size:.85rem;color:var(--mu)}
+.stars button{background:none;border:0;font-size:1.4rem;cursor:pointer;color:var(--c3);transition:.15s}.stars button:hover{transform:scale(1.3) rotate(-8deg)}
+#toast{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;display:grid;gap:8px;max-width:min(380px,92vw)}
+.t{padding:12px 16px;border-radius:12px;font-weight:600;border:1px solid var(--bd);background:var(--bg2);animation:tin .35s cubic-bezier(.2,1.4,.4,1)}.t.e{border-left:5px solid var(--bad)}.t.s{border-left:5px solid var(--ok)}
+@keyframes tin{from{opacity:0;transform:translateX(60px) rotateY(40deg)}}
+#modal{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center;padding:14px;perspective:1000px}
+#modal.on{display:grid}#modal .box{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--bg2);border:1px solid var(--bd);border-radius:20px;padding:20px;animation:flip .45s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes flip{from{opacity:0;transform:rotateX(-35deg) scale(.9)}}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px solid var(--bd);border-radius:11px;margin-top:8px;background:var(--in)}
+.msg{padding:10px 12px;border-radius:10px;margin-top:10px;font-weight:600}.msg.e{background:#fb718526;color:var(--bad)}.msg.s{background:#34d39926;color:var(--ok)}
+.bid{font:800 1.8rem 'Bricolage Grotesque';color:var(--c2);letter-spacing:.04em}
+h2{font-size:1.6rem;margin:6px 0 12px}h3.s{font-size:1.15rem;margin:0 0 10px}
+details.d{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:.25s}details.d[open]{box-shadow:0 14px 30px -18px var(--c1);transform:translateZ(0)}
+details.d summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}details.d summary::after{content:'+';color:var(--c2);font-size:1.3rem;line-height:1;transition:transform .3s}details.d[open] summary::after{transform:rotate(45deg)}
+details.d>div{padding:0 16px 14px;animation:vin .35s}.d ul,.d ol{margin:6px 0;padding-left:20px;line-height:1.65;color:var(--mu)}.d li b{color:var(--tx)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;perspective:1000px;margin-bottom:22px}.steps .card{padding:14px}.steps .n{font:800 1.8rem 'Bricolage Grotesque';color:var(--c3)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.scene{height:200px}.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="bar"><div class="brand">SkillSwap</div>
+<label class="mu" for="mem">Member</label><select id="mem" onchange="cur=this.value;localStorage.ss_cur=cur;D.slots=[];render()"></select>
+<span class="chip" id="chip"></span><button class="btn g" onclick="theme()" aria-label="Toggle theme">◐ Theme</button></div>
+<nav id="nav"></nav></header>
+<main id="app"></main><footer style="text-align:center;padding:0 16px 30px;color:var(--mu);font-size:.85rem">SkillSwap uses fictional demo data. <a href="#" style="color:var(--c2)" onclick="nav('rules');return false">Guide, rules and terms</a></footer><div id="toast" aria-live="polite"></div><div id="modal" onclick="if(event.target==this)closeM()"><div class="box" id="mbox"></div></div>
+<script>
+const K='skillswap_v1',H=36e5,MIN=6e4,$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=[['m1','Aarav Mehta'],['m2','Diya Nair'],['m3','Kabir Singh'],['m4','Meera Iyer'],['m5','Rohan Das'],['m6','Sana Khan']].map(a=>({id:a[0],name:a[1]}));
+const CATS=['Programming','Languages','Music','Design','Academics'],LV=['Beginner','Intermediate','Advanced'];
+const nm=id=>M.find(m=>m.id==id).name,fmt=t=>new Date(t).toLocaleString([],{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+let S,cur=localStorage.ss_cur||'m1',view='market',F={q:'',cat:'',lvl:'',sort:''},D={title:'',cat:'',lvl:'',dur:'60',cost:'',slots:[]};
+function seed(){const t=Date.now(),q=x=>Math.round(x/9e5)*9e5;
+const R=[['Python for Beginners',1,'Programming','Beginner',60,2,43,10],['React Hooks Deep Dive',2,'Programming','Advanced',60,5,48,6],['Conversational Spanish',3,'Languages','Beginner',30,1,45,12],['French Pronunciation',4,'Languages','Intermediate',30,2,41,8],['Guitar Chords Basics',5,'Music','Beginner',60,3,47,9],['Piano Sight Reading',0,'Music','Intermediate',60,4,44,5],['Figma UI Design',3,'Design','Intermediate',60,3,46,11],['Logo Design in Illustrator',4,'Design','Advanced',60,4,42,7],['Calculus Problem Solving',5,'Academics','Intermediate',60,3,40,10],['Organic Chemistry Mechanisms',2,'Academics','Advanced',60,5,38,8],['Git & GitHub Quick Start',1,'Programming','Beginner',30,1,45,9],['Data Structures Interview Prep',0,'Programming','Intermediate',60,4,46,7],['Japanese Hiragana',1,'Languages','Beginner',30,2,44,6],['Lightroom Photo Editing',4,'Design','Beginner',30,2,43,5]];
+const O=R.map((r,i)=>({id:'o'+(i+1),title:r[0],mentor:M[r[1]].id,cat:r[2],lvl:r[3],dur:r[4],cost:r[5],rs:r[6],rc:r[7],slots:[0,1,2,3,4].map(k=>({id:'o'+(i+1)+'s'+k,start:q(t+(5+9*k+i*2)*H),by:null}))}));
+O[2].slots[0].start=q(t+5.5*H);
+O[10].slots=[90*MIN,2*MIN,5*H,30*H].map((d,k)=>({id:'o11s'+k,start:t+d,by:null}));
+O[12].slots=[{id:'o13s0',start:q(t+20*H),by:'BK-DEMO02'}];
+O[0].slots.push({id:'o1p',start:t-26*H,by:'BK-DEMO01'});
+const B=[{id:'BK-DEMO01',offer:'o1',slot:'o1p',learner:'m1',start:t-26*H,end:t-25*H,cost:2,status:'Completed',rated:0,made:t-50*H},{id:'BK-DEMO02',offer:'o13',slot:'o13s0',learner:'m6',start:q(t+20*H),end:q(t+20*H)+30*MIN,cost:2,status:'Booked',rated:0,made:t-3*H}];
+const L=[{id:'L1',m:'m1',type:'booking',amt:-2,date:t-50*H,bid:'BK-DEMO01',note:'Booked Python for Beginners'},{id:'L2',m:'m2',type:'earning',amt:2,date:t-25*H,bid:'BK-DEMO01',note:'Completed Python for Beginners'},{id:'L3',m:'m6',type:'booking',amt:-2,date:t-3*H,bid:'BK-DEMO02',note:'Booked Japanese Hiragana'}];
+return{offers:O,bookings:B,ledger:L}}
+function load(){try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.offers){S=seed();save()}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const bal=m=>10+S.ledger.filter(l=>l.m==m).reduce((a,l)=>a+l.amt,0);
+const offer=id=>S.offers.find(o=>o.id==id),avg=o=>o.rc?(o.rs/o.rc):0;
+const open=o=>o.slots.filter(s=>!s.by&&s.start>Date.now()).length;
+const er=msg=>({ok:false,msg}),okk=msg=>({ok:true,msg});
+function addL(m,type,amt,bid,note){S.ledger.push({id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),m,type,amt,date:Date.now(),bid,note})}
+function newId(){let i;do{i='BK-'+Math.random().toString(36).slice(2,8).toUpperCase()}while(S.bookings.some(b=>b.id==i));return i}
+/* ---- all business rules live here ---- */
+function book(oid,sid){const o=offer(oid),s=o.slots.find(x=>x.id==sid),t=Date.now();
+if(o.mentor==cur)return er("Blocked: you can't book your own offer.");
+if(s.start<=t)return er('Blocked: this slot is in the past.');
+if(s.by)return er('Blocked: slot unavailable, another learner already took it.');
+const act=S.bookings.filter(b=>b.learner==cur&&b.status=='Booked');
+if(act.length>=3)return er('Blocked: booking limit reached. You already have 3 active bookings.');
+const end=s.start+o.dur*MIN,c=act.find(b=>b.start<end&&s.start<b.end);
+if(c)return er(`Blocked: time clash with your session "${offer(c.offer).title}" (${c.id}) at ${fmt(c.start)}.`);
+if(bal(cur)<o.cost)return er(`Blocked: not enough credits. This costs ${o.cost}, you have ${bal(cur)}.`);
+const id=newId();s.by=id;S.bookings.push({id,offer:oid,slot:sid,learner:cur,start:s.start,end,cost:o.cost,status:'Booked',rated:0,made:t});
+addL(cur,'booking',-o.cost,id,'Booked '+o.title);save();return{ok:true,id,msg:`Booked! ${o.cost} credit(s) deducted.`}}
+function cancel(bid){const b=S.bookings.find(x=>x.id==bid);
+if(b.status!='Booked')return er(`Not allowed: a ${b.status} session can't be cancelled.`);
+const full=b.start-Date.now()>=2*H,ref=full?b.cost:Math.floor(b.cost/2);
+b.status='Cancelled';const o=offer(b.offer),s=o.slots.find(x=>x.id==b.slot);if(s)s.by=null;
+addL(b.learner,'refund',ref,b.id,'Refund for '+o.title+(full?' (full)':' (50%, under 2h)'));save();
+return okk(`Cancelled. ${full?'Full refund':'50% refund (rounded down)'} of ${ref} credit(s). Slot is open again.`)}
+function complete(bid){const b=S.bookings.find(x=>x.id==bid),o=offer(b.offer);
+if(b.status=='Cancelled')return er("Not allowed: a Cancelled session can't be completed.");
+if(b.status=='Completed')return er('This session is already Completed.');
+if(Date.now()<b.start)return er('Not allowed: a session can only be completed after its start time ('+fmt(b.start)+').');
+b.status='Completed';addL(o.mentor,'earning',b.cost,b.id,'Completed '+o.title);save();return okk(`Completed. ${b.cost} credit(s) added to ${nm(o.mentor)}'s wallet.`)}
+function rate(bid,n){const b=S.bookings.find(x=>x.id==bid);
+if(b.status!='Completed')return er('You can rate only after the session is Completed.');
+if(b.rated)return er('Blocked: you already rated this session. Only one rating is allowed.');
+const o=offer(b.offer);b.rated=n;o.rs+=n;o.rc++;save();return okk(`Thanks! Rated ${n}★. New average: ${avg(o).toFixed(1)}.`)}
+function create(){const e=[],t=Date.now(),c=Number(D.cost);
+if(D.title.trim().length<3)e.push('Title must be at least 3 characters.');if(!CATS.includes(D.cat))e.push('Choose a category.');if(!LV.includes(D.lvl))e.push('Choose a level.');
+if(!['30','60'].includes(D.dur))e.push('Duration must be 30 or 60 minutes.');if(!Number.isInteger(c)||c<1||c>5)e.push('Credit cost must be a whole number from 1 to 5.');
+if(!D.slots.length)e.push('Add at least one time slot.');
+if(D.slots.some(s=>s<=t||s>t+7*24*H))e.push('Every slot must be in the future and within the next 7 days.');
+if(e.length)return er(e.join(' '));
+const id='o'+Date.now().toString(36);S.offers.push({id,title:D.title.trim(),mentor:cur,cat:D.cat,lvl:D.lvl,dur:+D.dur,cost:c,rs:0,rc:0,slots:D.slots.map((s,i)=>({id:id+'s'+i,start:s,by:null}))});
+D={title:'',cat:'',lvl:'',dur:'60',cost:'',slots:[]};save();return okk('Offer published to the marketplace.')}
+/* ---- UI ---- */
+function toast(r){const d=document.createElement('div');d.className='t '+(r.ok?'s':'e');d.textContent=r.msg;$('#toast').append(d);setTimeout(()=>d.remove(),4200)}
+function act(r){toast(r);render()}
+function theme(){const r=document.documentElement,n=r.dataset.theme=='light'?'dark':'light';r.dataset.theme=n;localStorage.ss_theme=n}
+function nav(v){view=v;render();scrollTo({top:0,behavior:'smooth'})}
+function render(){$('#mem').innerHTML=M.map(m=>`<option value="${m.id}" ${m.id==cur?'selected':''}>${m.name}</option>`).join('');
+$('#chip').textContent='💰 '+bal(cur)+' credits';
+$('#nav').innerHTML=[['market','Marketplace'],['wallet','Wallet'],['sessions','My Sessions'],['mentor','Mentor Desk'],['rules','Guide & Rules']].map(a=>`<button class="${view==a[0]?'on':''}" onclick="nav('${a[0]}')">${a[1]}</button>`).join('');
+$('#app').innerHTML='<div class="view">'+({market:vMarket,wallet:vWallet,sessions:vSessions,mentor:vMentor,rules:vRules}[view])()+'</div>';if(view=='market')grid()}
+function stars(o){return o.rc?`★ ${avg(o).toFixed(1)} <span class="mu">(${o.rc})</span>`:'<span class="mu">No ratings yet</span>'}
+function vMarket(){const roll='2601070101';
+return `<section class="hero"><div><div class="roll">Roll No: <b id="rolltxt">${esc(roll)||'— enter yours —'}</b><input type="text" aria-label="Your roll number" placeholder="Type roll number" value="${esc(roll)}" oninput="localStorage.ss_roll=this.value.trim();$('#rolltxt').textContent=this.value.trim()||'2601070101'"></div>
+<h1>Teach one hour. Learn one hour.</h1><p>SkillSwap is a peer skill exchange for students. Teach what you know, learn what you need, and pay each other in time credits, not money. Every credit is tracked in your ledger.</p>
+<div class="facts"><span>🎁 10 starting credits</span><span>📚 3 active bookings max</span><span>⏱ 2-hour cancel rule</span><span>↩ Full / 50% refund</span></div></div>
+<div class="scene" aria-hidden="true"><div class="cube"><div>Teach</div><div>Learn</div><div>Earn</div><div>Book</div><div>Rate</div><div>Repeat</div></div></div></section>
+${recs()}<h2>Skill marketplace</h2>
+<div class="tools"><label>Search title or mentor<input type="search" id="fq" value="${esc(F.q)}" oninput="F.q=this.value;grid()" placeholder="e.g. Python or Diya"></label>
+<label>Category<select id="fc" onchange="F.cat=this.value;grid()"><option value="">All</option>${CATS.map(c=>`<option ${F.cat==c?'selected':''}>${c}</option>`).join('')}</select></label>
+<label>Level<select id="fl" onchange="F.lvl=this.value;grid()"><option value="">All</option>${LV.map(c=>`<option ${F.lvl==c?'selected':''}>${c}</option>`).join('')}</select></label>
+<label>Sort by<select id="fs" onchange="F.sort=this.value;grid()">${[['','Default'],['cA','Credit cost: low to high'],['cD','Credit cost: high to low'],['rD','Rating: high to low'],['rA','Rating: low to high']].map(a=>`<option value="${a[0]}" ${F.sort==a[0]?'selected':''}>${a[1]}</option>`).join('')}</select></label></div>
+<div id="grid" class="grid"></div>`}
+function recs(){const cats=[...new Set(S.bookings.filter(b=>b.learner==cur).map(b=>offer(b.offer).cat))];if(!cats.length)return'';
+const r=S.offers.filter(o=>cats.includes(o.cat)&&o.mentor!=cur&&open(o)).sort((a,b)=>avg(b)-avg(a)).slice(0,3);if(!r.length)return'';
+return `<div class="panel"><h3 class="s">✨ Recommended for you <span class="mu">(based on ${cats.join(', ')})</span></h3><div class="facts">${r.map(o=>`<span style="cursor:pointer" onclick="openBook('${o.id}')">${esc(o.title)} · ${o.cost}cr</span>`).join('')}</div></div>`}
+function grid(){let l=S.offers.filter(o=>(!F.q||(o.title+' '+nm(o.mentor)).toLowerCase().includes(F.q.toLowerCase().trim()))&&(!F.cat||o.cat==F.cat)&&(!F.lvl||o.lvl==F.lvl));
+const so={cA:(a,b)=>a.cost-b.cost,cD:(a,b)=>b.cost-a.cost,rD:(a,b)=>avg(b)-avg(a),rA:(a,b)=>avg(a)-avg(b)}[F.sort];if(so)l.sort(so);
+$('#grid').innerHTML=l.length?l.map((o,i)=>{const n=open(o);return `<article class="card" style="animation-delay:${i*40}ms"><div class="row"><span class="tag">${o.cat}</span><span class="tag">${o.lvl}</span></div>
+<h3 style="margin-top:10px">${esc(o.title)}</h3><div class="mu">by ${esc(nm(o.mentor))}${o.mentor==cur?' (you)':''}</div>
+<div class="row"><span>${stars(o)}</span><span class="mu">⏱ ${o.dur} min</span></div>
+<div class="row"><span class="cost">${o.cost} cr</span>${n?`<span class="ok">${n} open slot${n>1?'s':''}</span>`:'<span class="full">Fully Booked</span>'}</div>
+<div class="row"><button class="btn" style="width:100%" ${n?'':'disabled'} onclick="openBook('${o.id}')">${n?'View slots & book':'Fully Booked'}</button></div></article>`}).join(''):'<div class="empty" style="grid-column:1/-1">No offers match your search and filters. Clear a filter or try another keyword.</div>'}
+function openBook(oid,res){const o=offer(oid),t=Date.now();
+$('#mbox').innerHTML=`<h2>${esc(o.title)}</h2><div class="mu">${o.cat} · ${o.lvl} · ${o.dur} min · ${o.cost} credits · by ${esc(nm(o.mentor))}</div>
+${o.mentor==cur?'<div class="msg e">This is your own offer. You can\'t book it.</div>':''}${res&&!res.ok?`<div class="msg e">${esc(res.msg)}</div>`:''}
+<p class="mu">Your balance: ${bal(cur)} credits. Choose a slot (one learner per slot):</p>
+${o.slots.slice().sort((a,b)=>a.start-b.start).map(s=>{const past=s.start<=t,st=s.by?'<span class="bad">Taken</span>':past?'<span class="bad">Past</span>':'<span class="ok">Open</span>';return `<div class="slot"><span>${fmt(s.start)} ${st}</span><button class="btn" ${s.by||past?'disabled':''} onclick="doBook('${o.id}','${s.id}')">Book</button></div>`}).join('')}
+<div class="row"><button class="btn g" onclick="closeM()">Close</button></div>`;$('#modal').classList.add('on')}
+function doBook(oid,sid){const r=book(oid,sid);if(!r.ok){toast(r);return openBook(oid,r)}
+const o=offer(oid);$('#mbox').innerHTML=`<h2>🎉 Booking confirmed</h2><p class="mu">Your booking ID</p><div class="bid">${r.id}</div><p>${esc(o.title)} with ${esc(nm(o.mentor))}<br>${fmt(o.slots.find(s=>s.id==sid).start)}<br>${r.msg} Balance now ${bal(cur)}.</p>
+<div class="row"><button class="btn" onclick="closeM();nav('sessions')">Go to My Sessions</button><button class="btn g" onclick="closeM()">Close</button></div>`;toast(r);render()}
+function closeM(){$('#modal').classList.remove('on')}
+function vWallet(){const L=S.ledger.filter(l=>l.m==cur).sort((a,b)=>b.date-a.date),sum=L.reduce((a,l)=>a+l.amt,0);
+return `<h2>Credit wallet · ${esc(nm(cur))}</h2><div class="panel"><div class="mu">Current balance</div><div class="bal">${bal(cur)} credits</div>
+<p class="mu">Reconciliation: 10 starting credits ${sum<0?'−':'+'} ${Math.abs(sum)} from ${L.length} ledger entries = <b class="ok">${10+sum}</b> ✓ matches balance.</p>
+<button class="btn g" onclick="csv()">⬇ Export ledger CSV</button></div>
+<div class="panel"><h3 class="s">Transaction ledger</h3>${L.length?`<div class="wrap"><table><tr><th>Date</th><th>Type</th><th>Amount</th><th>Session</th><th>Booking ID</th></tr>${L.map(l=>`<tr><td>${fmt(l.date)}</td><td>${l.type}</td><td class="${l.amt<0?'bad':'ok'}">${l.amt>0?'+':''}${l.amt}</td><td>${esc(l.note)}</td><td>${l.bid}</td></tr>`).join('')}</table></div>`:'<div class="empty">No transactions yet. Book a session in the Marketplace to see it here.</div>'}</div>`}
+function csv(){const r=[['Date','Type','Amount','Session','BookingID']].concat(S.ledger.filter(l=>l.m==cur).map(l=>[new Date(l.date).toISOString(),l.type,l.amt,l.note,l.bid]));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='ledger-'+cur+'.csv';a.click()}
+function vSessions(){const B=S.bookings.filter(b=>b.learner==cur).sort((a,b)=>a.start-b.start),n=B.filter(b=>b.status=='Booked').length;
+return `<h2>My sessions</h2><p class="mu">Active bookings: <b>${n} / 3</b>. Cancel 2+ hours before start for a full refund, or under 2 hours for 50% (rounded down).</p>`+(B.length?`<div class="grid">${B.map((b,i)=>{const o=offer(b.offer);return `<article class="card" style="animation-delay:${i*40}ms"><div class="row"><b>${b.id}</b><span class="st ${b.status}">${b.status}</span></div><h3 style="margin-top:8px">${esc(o.title)}</h3>
+<div class="mu">Mentor: ${esc(nm(o.mentor))}<br>🗓 ${fmt(b.start)}<br>${b.cost} credits</div>
+<div class="row"><button class="btn r" onclick="act(cancel('${b.id}'))">Cancel session</button></div>
+${b.status=='Completed'?`<div class="row stars">${b.rated?`<span class="ok">You rated ${b.rated}★</span>`:'<span class="mu">Rate:</span>'}${[1,2,3,4,5].map(n=>`<button aria-label="Rate ${n}" onclick="act(rate('${b.id}',${n}))">${n<=b.rated?'★':'☆'}</button>`).join('')}</div>`:''}</article>`}).join('')}</div>`:'<div class="empty">You have no sessions yet. Find a skill in the Marketplace and book your first slot.</div>')}
+function vMentor(){const mine=S.offers.filter(o=>o.mentor==cur),ids=mine.map(o=>o.id),B=S.bookings.filter(b=>ids.includes(b.offer)).sort((a,b)=>a.start-b.start);
+const lb=M.map(m=>({n:m.name,c:S.bookings.filter(b=>b.status=='Completed'&&offer(b.offer).mentor==m.id).length})).sort((a,b)=>b.c-a.c);
+return `<h2>Mentor desk · ${esc(nm(cur))}</h2><div class="panel"><h3 class="s">Create an offer</h3><div class="form">
+<label>Title<input type="text" value="${esc(D.title)}" oninput="D.title=this.value" placeholder="e.g. Intro to SQL"></label>
+<label>Category<select onchange="D.cat=this.value"><option value="">Select…</option>${CATS.map(c=>`<option ${D.cat==c?'selected':''}>${c}</option>`).join('')}</select></label>
+<label>Level<select onchange="D.lvl=this.value"><option value="">Select…</option>${LV.map(c=>`<option ${D.lvl==c?'selected':''}>${c}</option>`).join('')}</select></label>
+<label>Duration<select onchange="D.dur=this.value"><option value="30" ${D.dur=='30'?'selected':''}>30 minutes</option><option value="60" ${D.dur=='60'?'selected':''}>60 minutes</option></select></label>
+<label>Credit cost (1–5)<input type="number" min="1" max="5" step="1" value="${esc(D.cost)}" oninput="D.cost=this.value"></label>
+<label>Add time slot<input type="datetime-local" id="ns"></label></div>
+<div class="row"><button class="btn g" onclick="addSlot()">+ Add slot</button><span class="mu">${D.slots.length?D.slots.map((s,i)=>`<span class="tag">${fmt(s)} <a href="#" onclick="D.slots.splice(${i},1);render();return false" aria-label="Remove slot">✕</a></span>`).join(' '):'No slots added yet'}</span></div>
+<div class="row"><button class="btn" onclick="act(create())">Publish offer</button></div></div>
+<div class="panel"><h3 class="s">Bookings on your offers (by start time)</h3>${B.length?`<div class="wrap"><table><tr><th>Start</th><th>Skill</th><th>Learner</th><th>ID</th><th>Credits</th><th>Status</th><th></th></tr>${B.map(b=>`<tr><td>${fmt(b.start)}</td><td>${esc(offer(b.offer).title)}</td><td>${esc(nm(b.learner))}</td><td>${b.id}</td><td>${b.cost}</td><td><span class="st ${b.status}">${b.status}</span></td><td>${b.status!='Completed'?`<button class="btn o" onclick="act(complete('${b.id}'))">Mark Completed</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No bookings on your offers yet. Learners will appear here once they book a slot.</div>'}</div>
+<div class="panel"><h3 class="s">Your offers</h3>${mine.length?mine.map(o=>`<div class="slot"><span>${esc(o.title)} · ${o.cost}cr · ${o.dur}min</span><span class="mu">${stars(o)} · ${open(o)} open</span></div>`).join(''):'<div class="empty">You have no offers yet. Create one above.</div>'}</div>
+<div class="panel"><h3 class="s">🏆 Top mentors (completed sessions)</h3>${lb.map((l,i)=>`<div class="slot"><span>${i+1}. ${esc(l.n)}</span><b>${l.c}</b></div>`).join('')}</div>
+<button class="btn g" onclick="if(confirm('Reset all demo data?')){S=seed();save();D.slots=[];render();toast({ok:true,msg:'Demo data restored.'})}">↺ Reset demo data</button>`}
+function vRules(){const S=(t,b,o)=>`<details class="d" ${o?'open':''}><summary>${t}</summary><div>${b}</div></details>`;
+const G=[['Pick a member','Choose a demo member from the Member dropdown at the top. Wallet, sessions and Mentor Desk all belong to that member.'],['Browse','Search, filter by category and level, and sort by cost or rating. Choose an offer with open slots.'],['Book a slot','Pick a time. If every check passes, credits are deducted and you get a booking ID.'],['Manage','Track the session in My Sessions. Cancel while it is Booked; the refund follows the 2-hour rule.'],['Teach and complete','The mentor opens the Mentor Desk and marks the session Completed after its start time. Credits move to the mentor.'],['Review','After completion, rate the session once from 1 to 5 stars. The offer average updates.']];
+return `<h2>Guide, rules and terms</h2><p class="mu">Everything you need to use SkillSwap fairly. Teach one hour, learn one hour, keep every credit honest.</p>
+<h3 class="s">Quick start guide</h3><div class="steps">${G.map((g,i)=>`<div class="card" style="animation-delay:${i*60}ms"><div class="n">${i+1}</div><h3>${g[0]}</h3><p class="mu">${g[1]}</p></div>`).join('')}</div>
+<h3 class="s">Rules and regulations</h3>
+${S('Credits and wallet','<ul><li>Every new member starts with <b>10 credits</b>.</li><li>Each session costs <b>1 to 5 credits</b>, set by the mentor.</li><li>Every booking, refund and earning is recorded in the ledger with date, amount and session.</li><li>Balance = 10 starting credits + the sum of all ledger entries. Credits are never created or lost.</li></ul>',1)}
+${S('Booking rules','<ul><li>Each time slot takes <b>one learner only</b>.</li><li>Credits are deducted <b>immediately</b> when you book, and you receive a unique booking ID.</li><li>A booking is blocked if: you do not have enough credits; the slot is taken or in the past; you already have <b>3 active bookings</b>; you already have another session that <b>overlaps</b> the same time; or you are booking your <b>own offer</b>.</li><li>Offers with no open slots show Fully Booked and cannot be booked.</li></ul>')}
+${S('Cancellation and refunds','<ul><li>You can cancel only while the status is <b>Booked</b>.</li><li><b>At least 2 hours</b> before the start: full refund.</li><li><b>Less than 2 hours</b> before the start: 50% refund, rounded down (for example, 3 credits refunds 1).</li><li>Cancelling frees the slot for others and records a refund in your ledger.</li><li>Completed or Cancelled sessions cannot be cancelled.</li></ul>')}
+${S('Session status','<ul><li>Booked → Completed, or Booked → Cancelled. No other changes are allowed.</li><li>Real current time is used for all past, future and 2-hour checks.</li></ul>')}
+${S('Mentor rules','<ul><li>An offer needs a title, category, level, duration (30 or 60 minutes), cost (1 to 5) and <b>at least one time slot</b>. Empty or invalid entries are rejected.</li><li>Slots must be in the future, within the next 7 days.</li><li>You can mark a Booked session Completed only <b>after its start time</b>.</li><li>A Cancelled session can never be marked Completed.</li><li>Mentors earn credits <b>only on completion</b>, not at booking.</li></ul>')}
+${S('Ratings','<ul><li>Only the learner of a Completed session can rate it.</li><li>Rate <b>once</b>, from 1 to 5. A second rating is blocked.</li><li>The offer average rating updates immediately.</li></ul>')}
+<h3 class="s" style="margin-top:22px">Terms and conditions</h3>
+${S('1. Purpose and acceptance','SkillSwap is a student peer skill-exchange demo. By using it you agree to these terms. Time credits have no cash value and cannot be bought, sold or withdrawn.')}
+${S('2. Demo members and sample data','All members, offers and sessions are fictional sample data. Do not enter real personal information. The Reset Demo control restores the starting data.')}
+${S('3. Conduct','Members are expected to be respectful, show up on time, and teach or learn in good faith. Do not misuse the platform or try to create or manipulate credits outside the rules above.')}
+${S('4. Data storage and privacy','Your data is kept in your own browser local storage on this device. It survives a refresh but is not shared or sent to a server. Clearing browser data or using Reset Demo removes it.')}
+${S('5. Credits and refunds','Credit movements follow the rules on this page. Refund amounts are decided automatically by the 2-hour cancellation rule and are final within the app.')}
+${S('6. Availability and liability','The app is provided as is for learning and assessment. Session quality and outcomes depend on the participants, and the platform is not liable for them.')}
+${S('7. Changes','These rules and terms may be updated as the app improves. Continued use means you accept the updated version.')}
+<div class="row"><button class="btn" onclick="nav('market')">Start exploring skills</button></div>`}
+function addSlot(){const v=$('#ns').value;if(!v)return toast(er('Pick a date and time first.'));D.slots.push(new Date(v).getTime());render()}
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(8px)`});
+document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+document.documentElement.dataset.theme=localStorage.ss_theme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
+load();if(!M.some(m=>m.id==cur))cur='m1';render();
+</script></body></html>
